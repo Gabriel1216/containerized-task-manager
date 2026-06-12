@@ -1,0 +1,30 @@
+version: "3.9"
+
+# Development overrides — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  db:
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      target: development
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./backend/src:/app/src:ro
+    command: npm run dev
+
+  frontend:
+    build:
+      target: development
+    environment:
+      REACT_APP_API_URL: http://localhost:4000
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend/src:/app/src:ro
+    command: npm start
+    ports:
+      - "3000:3000"
